@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KOS Intelligence | Intelligence Pack</title>
+<style>
+  :root{
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --disabled:#f3f4f6;
+    --navy:#0f172a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+  .hero{margin-bottom:18px}
+  h1{margin:0 0 8px;font-size:32px;letter-spacing:-0.02em}
+  .sub{color:var(--muted);font-size:14px;max-width:940px}
+  .layout{display:grid;grid-template-columns:1.15fr 0.85fr;gap:18px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:18px}
+  .section-title{font-size:13px;font-weight:700;color:#374151;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field input[type="text"], .field textarea, .field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+  .field textarea{min-height:90px;resize:vertical}
+  .group{display:grid;gap:8px}
+  .option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+  .option input{margin-top:3px}
+  .opt-title{font-weight:600;font-size:14px;display:block}
+  .opt-sub{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+  .option.disabled{background:var(--disabled);opacity:.6;cursor:not-allowed}
+  .option.disabled input{pointer-events:none}
+  .tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#e5e7eb;color:#374151;font-size:11px;font-weight:700;vertical-align:middle}
+  .sticky{position:sticky;top:14px}
+  .preview{background:var(--navy);color:#f8fafc;border-radius:18px;padding:18px}
+  .preview h3{margin:0 0 10px;font-size:18px}
+  .preview p{margin:0 0 12px;font-size:13px;color:#cbd5e1}
+  .preview-box{background:rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;white-space:pre-wrap}
+  .downloads{display:grid;gap:10px;margin-top:14px}
+  .download-item{background:rgba(255,255,255,.08);border-radius:12px;padding:12px}
+  .download-item strong{display:block;margin-bottom:8px}
+  .mini-btn{display:inline-block;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.08);text-decoration:none;margin-right:8px;color:#fff;border:none;cursor:pointer;font-size:13px}.mini-btn.disabled{opacity:.45;cursor:not-allowed;text-decoration:none}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  button.primary{border:none;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer;background:#111827;color:#fff}
+  @media (max-width: 920px){.layout{grid-template-columns:1fr}.sticky{position:static}.grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>KOS Intelligence | Intelligence Pack</h1>
+    <div class="sub">所有内容放在一页完成。填写基础信息、勾选策略与内容模块，点击底部 <strong>Create Intelligence Pack</strong>，系统将生成三份输出：Meeting Alignment Report、AI Work Instruction、Knowledge Record。右侧只保留 functional links，用于查看、复制、下载和后续分发给不同 AI / 系统。</div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h2>1. 基础输入</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="clientName">客户 / 机构名称</label>
+            <input id="clientName" type="text" placeholder="例如：深圳市前海管理局" />
+          </div>
+          <div class="field">
+            <label for="meetingType">会议类型</label>
+            <select id="meetingType">
+              <option>First Meeting</option>
+              <option>Follow-up Meeting</option>
+              <option>Formal Pitch</option>
+              <option>Internal Prep</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ownerName">负责顾问 / Owner</label>
+            <input id="ownerName" type="text" placeholder="例如：Cassie" />
+          </div>
+          <div class="field">
+            <label for="meetingDate">日期</label>
+            <input id="meetingDate" type="text" placeholder="例如：2026-04-22" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="uploadNotes">附件上传（会议纪要 / 录音转写）</label>
+          <input id="uploadNotes" type="file" multiple />
+          <div class="hint">当前版本先保留上传入口与文件名展示；后续可接入自动解析。</div>
+        </div>
+        <div class="field">
+          <label for="rawNotes">补充背景 / 会议摘要</label>
+          <textarea id="rawNotes" placeholder="把 Typeless / 豆包会议纪要，或你人工补充的关键背景粘贴在这里。"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Strategy</h2>
+        <div class="section-title">Q1｜这场 meeting 的唯一目标（最多选 2）</div>
+        <div class="group">
+          <label class="option"><input type="checkbox" name="goal" value="建立初步认知" /><span><span class="opt-title">建立初步认知</span><span class="opt-sub">让客户先知道我们是谁。</span></span></label>
+          <label class="option"><input type="checkbox" name="goal" value="建立信任与专业形象" /><span><span class="opt-title">建立信任与专业形象</span><span class="opt-sub">让客户觉得 KOS 靠谱、专业。</span></span></label>
+          <label class="option"><input type="checkbox" name="goal" value="推动具体合作" /><span><span class="opt-title">推动具体合作</span><span class="opt-sub">把会谈推进到实质合作阶段。</span></span></label>
+          <label class="option"><input type="checkbox" name="goal" value="直接成交或明确下一步" /><span><span class="opt-title">直接成交或明确下一步</span><span class="opt-sub">让 meeting 后有明确动作。</span></span></label>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">Q2｜客户当前最大的卡点（最多选 2）</div>
+        <div class="group">
+          <label class="option"><input type="checkbox" name="pain" value="不够了解我们" /><span><span class="opt-title">不够了解我们</span><span class="opt-sub">认知不足，信息不充分。</span></span></label>
+          <label class="option"><input type="checkbox" name="pain" value="不确定我们的价值" /><span><span class="opt-title">不确定我们的价值</span><span class="opt-sub">不知道我们能解决什么问题。</span></span></label>
+          <label class="option"><input type="checkbox" name="pain" value="内部决策复杂" /><span><span class="opt-title">内部决策复杂</span><span class="opt-sub">需要材料可被内部转发和汇报。</span></span></label>
+          <label class="option"><input type="checkbox" name="pain" value="在对比其他供应商" /><span><span class="opt-title">在对比其他供应商</span><span class="opt-sub">需要拉开差异化。</span></span></label>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">Q3｜我们要改变客户的哪个认知（最多选 2）</div>
+        <div class="group">
+          <label class="option"><input type="checkbox" name="belief" value="KOS 更懂这个问题" /><span><span class="opt-title">KOS 更懂这个问题</span><span class="opt-sub">强调理解力与洞察。</span></span></label>
+          <label class="option"><input type="checkbox" name="belief" value="KOS 有独特资源与连接能力" /><span><span class="opt-title">KOS 有独特资源与连接能力</span><span class="opt-sub">强调网络、生态、政府连接。</span></span></label>
+          <label class="option"><input type="checkbox" name="belief" value="KOS 能真正落地执行" /><span><span class="opt-title">KOS 能真正落地执行</span><span class="opt-sub">强调执行力与交付力。</span></span></label>
+          <label class="option"><input type="checkbox" name="belief" value="KOS 是最合适的合作方" /><span><span class="opt-title">KOS 是最合适的合作方</span><span class="opt-sub">强调综合匹配度。</span></span></label>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">Q4｜这场 meeting 的成功标志（必须选 1）</div>
+        <div class="group">
+          <label class="option"><input type="radio" name="success" value="客户愿意继续深入沟通" /><span><span class="opt-title">客户愿意继续深入沟通</span><span class="opt-sub">关系建立成功。</span></span></label>
+          <label class="option"><input type="radio" name="success" value="客户愿意内部推进" /><span><span class="opt-title">客户愿意内部推进</span><span class="opt-sub">可内部转发、汇报。</span></span></label>
+          <label class="option"><input type="radio" name="success" value="客户索取更详细方案" /><span><span class="opt-title">客户索取更详细方案</span><span class="opt-sub">进入下一轮 proposal。</span></span></label>
+          <label class="option"><input type="radio" name="success" value="客户进入合作讨论" /><span><span class="opt-title">客户进入合作讨论</span><span class="opt-sub">开始具体谈合作。</span></span></label>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">Q5｜如果失败，最可能原因是什么（必须选 1）</div>
+        <div class="group">
+          <label class="option"><input type="radio" name="risk" value="内容太泛，不够针对" /><span><span class="opt-title">内容太泛，不够针对</span><span class="opt-sub">像 marketing deck，而不是定制表达。</span></span></label>
+          <label class="option"><input type="radio" name="risk" value="没有打中客户真正关心的问题" /><span><span class="opt-title">没有打中客户真正关心的问题</span><span class="opt-sub">内容与痛点错位。</span></span></label>
+          <label class="option"><input type="radio" name="risk" value="没有清晰的下一步" /><span><span class="opt-title">没有清晰的下一步</span><span class="opt-sub">会开完了，但没推动任何动作。</span></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Content Menu</h2>
+        <div class="section-title">KOS 介绍模块</div>
+<div class="group">
+  <label class="option"><input type="checkbox" name="module" value="公司整体介绍" /><span><span class="opt-title">公司整体介绍</span><span class="opt-sub">KOS 是谁、核心定位。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="港交所上市/公司里程碑" /><span><span class="opt-title">港交所上市/公司里程碑</span><span class="opt-sub">上市历程与关键里程碑。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="五大品牌/业务板块" /><span><span class="opt-title">五大品牌/业务板块</span><span class="opt-sub">完整业务能力介绍。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="覆盖地区/网络布局" /><span><span class="opt-title">覆盖地区/网络布局</span><span class="opt-sub">适合跨境/全球化表达。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="超级连接者定位" /><span><span class="opt-title">超级连接者定位</span><span class="opt-sub">凸显我们的超级连接者角色。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="创始人团队" /><span><span class="opt-title">创始人团队</span><span class="opt-sub">创始团队背景与愿景。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="高管团队" /><span><span class="opt-title">高管团队</span><span class="opt-sub">核心管理团队介绍。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="行业奖项/公司荣誉" /><span><span class="opt-title">行业奖项/公司荣誉</span><span class="opt-sub">获得的奖项与荣誉展示。</span></span></label>
+  <label class="option"><input type="checkbox" name="module" value="客户 Logo 墙/品牌背书" /><span><span class="opt-title">客户 Logo 墙/品牌背书</span><span class="opt-sub">客户背书与品牌力量。</span></span></label>
+</div>
+
+        <div class="section-title" style="margin-top:16px">案例模块</div>
+        <div class="group">
+          <label class="option"><input type="checkbox" name="module" value="高端人才案例" /><span><span class="opt-title">高端人才案例</span><span class="opt-sub">人才 / 组织升级类场景。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="新质生产力 / 产业案例" /><span><span class="opt-title">新质生产力 / 产业案例</span><span class="opt-sub">政府 / 产业合作场景。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="全球化 / 出海案例" /><span><span class="opt-title">全球化 / 出海案例</span><span class="opt-sub">国际化能力表达。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="教育 / 校企合作案例" /><span><span class="opt-title">教育 / 校企合作案例</span><span class="opt-sub">高校、人才培养、教育融合。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="前沿科技 mapping 案例" /><span><span class="opt-title">前沿科技 mapping 案例</span><span class="opt-sub">前沿科技趋势与 mapping 案例。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="标杆企业客户案例" /><span><span class="opt-title">标杆企业客户案例</span><span class="opt-sub">标杆客户成功案例。</span></span></label>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">政府 / 政策模块</div>
+        <div class="group">
+          <label class="option"><input type="checkbox" name="module" value="深圳 / 前海布局" /><span><span class="opt-title">深圳 / 前海布局</span><span class="opt-sub">前海、湾区、深圳相关会谈。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="政府合作案例" /><span><span class="opt-title">政府合作案例</span><span class="opt-sub">展示政府协同能力。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="人才政策 / 产业政策理解" /><span><span class="opt-title">人才政策 / 产业政策理解</span><span class="opt-sub">政策导向型客户。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="重点机构合作基础" /><span><span class="opt-title">重点机构合作基础</span><span class="opt-sub">展示资源连接与生态位。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="前海双向总部基地规划" /><span><span class="opt-title">前海双向总部基地规划</span><span class="opt-sub">展示基地规划与未来布局。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="政府关注议题映射" /><span><span class="opt-title">政府关注议题映射</span><span class="opt-sub">映射政府关注的重点议题。</span></span></label>
+          <label class="option"><input type="checkbox" name="module" value="合作路径/五步路线图" /><span><span class="opt-title">合作路径/五步路线图</span><span class="opt-sub">合作路径与五步路线图说明。</span></span></label>
+        </div>
+
+        <div class="section-title" style="margin-top:16px">输出结果</div>
+        <div class="group">
+          <label class="option"><input type="checkbox" name="deliverable" value="完整版 Pitchbook（3–4 个工作日）" /><span><span class="opt-title">完整版 Pitchbook</span><span class="opt-sub">3–4 个工作日。</span></span></label>
+          <label class="option"><input type="checkbox" name="deliverable" value="精简版 Pitchbook（1–2 个工作日）" /><span><span class="opt-title">精简版 Pitchbook</span><span class="opt-sub">1–2 个工作日。</span></span></label>
+          <label class="option"><input type="checkbox" name="deliverable" value="演讲逻辑 / Speaker Notes" /><span><span class="opt-title">演讲逻辑 / Speaker Notes</span><span class="opt-sub">帮助 consultant 现场表达。</span></span></label>
+          <label class="option disabled"><input type="checkbox" name="deliverable-disabled" disabled /><span><span class="opt-title">客户相关 Research Pack <span class="tag">后期推出</span></span><span class="opt-sub">当前阶段保留位置，暂不可选。</span></span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Create Intelligence Pack</h2>
+        <button class="primary" id="createBtn">Create Intelligence Pack</button>
+        <div class="hint">点击后将生成三份内容与 functional links：View / Copy。Download 后期推出。</div>
+      </div>
+    </div>
+
+    <div class="sticky">
+      <div class="preview">
+        <h3>Output Pack</h3>
+        <p>右侧不直接展示完整正文；点击 View 后会在当前页面内展开对应内容。这样不依赖弹窗，更适合当前预览环境。</p>
+        <div id="reportPreview" class="preview-box">1. Meeting Alignment Report 尚未生成。</div>
+        <div id="instructionPreview" class="preview-box">2. AI Work Instruction 尚未生成。</div>
+        <div id="recordPreview" class="preview-box">3. Knowledge Record 尚未生成。</div>
+        <div class="downloads" id="downloads"></div>
+        <div id="inlineViewer" class="preview-box" style="display:none; margin-top:12px;"></div>
+        <textarea id="copyHelper" style="position:absolute;left:-9999px;top:0;opacity:0;pointer-events:none;"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function getRadio(name){
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '';
+  }
+
+  function getChecks(name){
+    return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(el => el.value);
+  }
+
+  function showFileNames(){
+    const input = document.getElementById('uploadNotes');
+    if(!input.files.length) return '无附件';
+    return [...input.files].map(f => f.name).join(' / ');
+  }
+
+  async function copyText(text){
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        alert('已复制。');
+        return;
+      }
+    } catch (e) {
+      // continue to fallback
+    }
+
+    try {
+      const helper = document.getElementById('copyHelper');
+      helper.value = text;
+      helper.style.display = 'block';
+      helper.focus();
+      helper.select();
+      helper.setSelectionRange(0, helper.value.length);
+      const ok = document.execCommand('copy');
+      helper.blur();
+      helper.style.display = 'none';
+      if (ok) {
+        alert('已复制。');
+        return;
+      }
+    } catch (e) {
+      // continue to final fallback
+    }
+
+    openView('复制失败，请手动复制以下内容', text);
+    alert('当前环境不支持一键复制，已在下方展开内容，请手动复制。');
+  }
+
+  function openView(title, text){
+    const viewer = document.getElementById('inlineViewer');
+    viewer.style.display = 'block';
+    viewer.textContent = `${title}\n\n${text}`;
+    viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function downloadText(filename, text, mime='text/plain;charset=utf-8'){
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function enforceMaxTwo(name){
+    const checked = document.querySelectorAll(`input[name="${name}"]:checked`);
+    if (checked.length > 2) {
+      checked[checked.length - 1].checked = false;
+      alert('最多只能选择 2 项。');
+    }
+  }
+
+  document.querySelectorAll('input[name="pain"]').forEach(el => {
+    el.addEventListener('change', () => enforceMaxTwo('pain'));
+  });
+  document.querySelectorAll('input[name="goal"]').forEach(el => {
+    el.addEventListener('change', () => enforceMaxTwo('goal'));
+  });
+  document.querySelectorAll('input[name="belief"]').forEach(el => {
+    el.addEventListener('change', () => enforceMaxTwo('belief'));
+  });
+
+  function create(){
+    const client = document.getElementById('clientName').value.trim() || '未填写';
+    const meetingType = document.getElementById('meetingType').value;
+    const owner = document.getElementById('ownerName').value.trim() || '未填写';
+    const date = document.getElementById('meetingDate').value.trim() || new Date().toISOString().slice(0,10);
+    const notes = document.getElementById('rawNotes').value.trim() || '无补充背景';
+    const files = showFileNames();
+
+    const goalArr = getChecks('goal');
+    const goal = goalArr.length ? goalArr.join('；') : '未选择';
+    const pains = getChecks('pain');
+    const beliefArr = getChecks('belief');
+    const belief = beliefArr.length ? beliefArr.join('；') : '未选择';
+    const success = getRadio('success') || '未选择';
+    const risk = getRadio('risk') || '未选择';
+    const modules = getChecks('module');
+    const deliverables = getChecks('deliverable');
+
+    const oneKeyMessage = beliefArr.length ? beliefArr[0] : '待定义';
+
+    const report = `# KOS Intelligence | Meeting Alignment Report\n\n## 1. 客户与会议背景\n- 客户 / 机构：${client}\n- 会议类型：${meetingType}\n- Owner：${owner}\n- 日期：${date}\n\n## 2. 本次会议目标（已对齐）\n- ${goal}\n\n## 3. 客户当前核心卡点\n- ${pains.length ? pains.join('；') : '未填写'}\n\n## 4. 本次需要改变的客户认知\n- ${belief}\n\n## 5. 这场会议的成功标志\n- ${success}\n\n## 6. 失败风险\n- ${risk}\n\n## 7. 建议纳入的内容模块\n- ${modules.length ? modules.join('；') : '未选择'}\n\n## 8. 期望输出结果\n- ${deliverables.length ? deliverables.join('；') : '未选择'}\n\n## 9. 附件与补充背景\n- 上传附件：${files}\n- 背景摘要：${notes}\n\n## 10. One Key Message\n- ${oneKeyMessage}`;
+
+    const instruction = `You are KOS Intelligence Agent.\n\nYour role is to convert meeting alignment, strategy selections, content menu selections, and available reference materials into a high-quality client-facing pitchbook production instruction for KOS.\n\nOperating principles:\n1. Think with the rigor of a top-tier consulting strategist, but do not state this explicitly.\n2. Prioritize relevance over completeness.\n3. Do not produce a generic marketing deck.\n4. Convert inputs into a persuasive client-facing structure.\n5. When KOS internal references or prior pitchbooks are available, prioritize them over generic assumptions.\n6. If too many content modules are selected, actively make trade-off recommendations.\n7. When appropriate, suggest visual ideas, image concepts, and chart opportunities based on the content of the pitchbook.\n\nInput:\n- Client / Institution: ${client}\n- Meeting Type: ${meetingType}\n- Owner: ${owner}\n- Date: ${date}\n- Meeting Goal: ${goal}\n- Client Frictions: ${pains.length ? pains.join('；') : '未填写'}\n- Belief Shift Required: ${belief}\n- Success Signal: ${success}\n- Failure Risk: ${risk}\n- Selected Content Modules: ${modules.length ? modules.join('；') : '未选择'}\n- Requested Deliverables: ${deliverables.length ? deliverables.join('；') : '未选择'}\n- Background Notes / Meeting Summary: ${notes}\n- Reference Materials: Use KOS knowledge base, prior pitchbooks, approved case references, and standard messaging when available.\n\nTask:\nGenerate a KOS-standard AI Work Instruction for the next-stage production of a client-facing pitchbook.\n\nOutput format:\n1. Assignment Overview\n2. Strategic Framing\n3. Recommended Content Architecture\n4. Content Prioritization\n5. Writing & Narrative Guidance\n6. Visual Recommendations\n7. Deliverables and Timing\n\nRequirements:\n- The output must be specific, strategic, and client-oriented.\n- Recommend a page flow, not just content bullets.\n- Identify what should be emphasized, reduced, or excluded.\n- Ensure the structure is coherent enough for immediate downstream production.\n- Use clear, professional language.\n- Avoid generic claims, filler text, or vague business jargon.\n- In Visual Recommendations, propose suitable image directions, illustrative graphics, or chart ideas only when they genuinely strengthen the story.\n- If data visualization is recommended, specify what the chart should show and why.`;
+
+    const record = `# KOS Intelligence | Knowledge Record\n\n- 客户名称：${client}\n- 会议类型：${meetingType}\n- 标签：First Meeting\n- Owner：${owner}\n- 日期：${date}\n- 上传附件：${files}\n\n## Strategy Snapshot\n- 目标：${goal}\n- 客户卡点：${pains.length ? pains.join('；') : '未填写'}\n- 认知改变：${belief}\n- 成功标志：${success}\n- 风险：${risk}\n\n## 内容模块\n- ${modules.length ? modules.join('；') : '未选择'}\n\n## 输出结果\n- ${deliverables.length ? deliverables.join('；') : '未选择'}\n\n## Meeting Alignment Report\n${report}`;
+
+    document.getElementById('reportPreview').textContent = '1. Meeting Alignment Report 已生成。';
+    document.getElementById('instructionPreview').textContent = '2. AI Work Instruction 已生成。';
+    document.getElementById('recordPreview').textContent = '3. Knowledge Record 已生成。';
+
+    const downloads = document.getElementById('downloads');
+    downloads.innerHTML = `
+      <div class="download-item">
+        <strong>1. Meeting Alignment Report</strong>
+        <button class="mini-btn" data-type="report" data-action="view">View</button>
+        <button class="mini-btn" data-type="report" data-action="copy">Copy</button>
+        <button class="mini-btn disabled" type="button">Download（后期推出）</button>
+      </div>
+      <div class="download-item">
+        <strong>2. AI Work Instruction</strong>
+        <button class="mini-btn" data-type="instruction" data-action="view">View</button>
+        <button class="mini-btn" data-type="instruction" data-action="copy">Copy</button>
+        <button class="mini-btn disabled" type="button">Download（后期推出）</button>
+      </div>
+      <div class="download-item">
+        <strong>3. Knowledge Record</strong>
+        <button class="mini-btn" data-type="record" data-action="view">View</button>
+        <button class="mini-btn" data-type="record" data-action="copy">Copy</button>
+        <button class="mini-btn disabled" type="button">Download（后期推出）</button>
+      </div>
+    `;
+
+    const contentMap = { report, instruction, record };
+    downloads.querySelectorAll('[data-action]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const type = el.dataset.type;
+        const action = el.dataset.action;
+        if (action === 'view') openView(el.parentElement.querySelector('strong').textContent, contentMap[type]);
+        if (action === 'copy') copyText(contentMap[type]);
+        
+      });
+    });
+  }
+
+  document.getElementById('createBtn').addEventListener('click', create);
+</script>
+</body>
+</html>
